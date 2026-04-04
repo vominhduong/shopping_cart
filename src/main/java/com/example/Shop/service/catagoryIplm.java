@@ -3,11 +3,10 @@ package com.example.Shop.service;
 import com.example.Shop.Dto.catagoryDto;
 import com.example.Shop.Repository.catagoryRepository;
 import com.example.Shop.entity.catagory;
+import com.example.Shop.exceptionHandler.ResourceNotFoundException;
+import com.example.Shop.form.category.CategoryCreateForm;
 import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
-import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
-
-import static ch.qos.logback.core.joran.spi.ConsoleTarget.findByName;
 
 @AllArgsConstructor
 public class catagoryIplm {
@@ -24,11 +23,16 @@ public class catagoryIplm {
         }
         return modelMapper.map(catagory, catagoryDto.class);
     }
-    catagory createCatagory(catagory catagory){
-        return null;
+    catagoryDto createCatagory(CategoryCreateForm catagory){
+        catagory catagory1=modelMapper.map(catagory,catagory.class);
+        catagoryRepository.save(catagory1);
+        return modelMapper.map(catagory1,catagoryDto.class);
     }
-    catagory updateCatagory(Long id, catagory catagory){
-            return null;
+    catagoryDto updateCatagory(Long id, catagoryRepository catagory){
+        catagory existCatagory=catagoryRepository.findById(id).orElseThrow(()->new RuntimeException("catagory not found"));
+        modelMapper.map(catagory, existCatagory.getClass());
+        catagoryRepository.save(existCatagory);
+        return modelMapper.map(catagory,catagoryDto.class);
     }
     void deleteCatagory(Long id){
         catagoryRepository.deleteById(id);

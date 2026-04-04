@@ -1,4 +1,4 @@
-package com.example.Shop.service;
+package com.example.Shop.exceptionHandler;
 
 public class ResourceNotFoundException extends RuntimeException {
     public ResourceNotFoundException (String catagoryNotFound) {
